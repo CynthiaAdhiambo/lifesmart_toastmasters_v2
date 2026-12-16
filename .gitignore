@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules
+dist
+dist-claude
+
+# local settings with keys: never commit
+.env
+.env.local
+.env.*.local
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+*.log
+.vercel
