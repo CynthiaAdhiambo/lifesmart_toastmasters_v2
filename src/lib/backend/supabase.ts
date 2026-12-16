@@ -2,12 +2,13 @@ import { createClient, type SupabaseClient, type Session as AuthSession } from '
 import type { Backend } from './types';
 import { ADMIN_USERNAME } from './types';
 import type { Meeting, Member, Settings } from '../types';
+import { shrinkImage } from '../image';
 
 /**
  * Supabase backend for the public deployment (Bolt / Netlify / Vercel).
  * Tables hold one JSON document per row (see supabase/schema.sql); row-level
  * security lets the public read published meetings + settings, and only the
- * signed-in admin read members or write anything.
+ * admin account listed in public.admins read members or write anything.
  */
 export function supabaseBackend(): Backend {
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
@@ -75,7 +76,8 @@ export function supabaseBackend(): Backend {
       must(await sb.from('members').delete().eq('id', id));
     },
 
-    async uploadImage(file) {
+    async uploadImage(original) {
+      const file = await shrinkImage(original);
       const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
       const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
       const up = await sb.storage.from('posters').upload(path, file, { contentType: file.type, upsert: false });

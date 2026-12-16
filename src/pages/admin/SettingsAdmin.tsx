@@ -3,6 +3,7 @@ import { useData } from '../../lib/data';
 import { backend } from '../../lib/backend';
 import type { Person, Settings } from '../../lib/types';
 import Icon from '../../components/Icon';
+import { DEFAULT_LOGO, DEFAULT_TMI_LOGO } from '../../components/Logos';
 import { useSaver } from '../../components/useSaver';
 
 function PeopleEditor({ title, people, onChange, notePlaceholder }: { title: string; people: Person[]; onChange: (p: Person[]) => void; notePlaceholder: string }) {
@@ -42,18 +43,19 @@ function PeopleEditor({ title, people, onChange, notePlaceholder }: { title: str
   );
 }
 
-function LogoField({ label, url, onChange }: { label: string; url: string; onChange: (url: string, assetId?: string) => void }) {
+function LogoField({ label, url, fallback, onChange }: { label: string; url: string; fallback: string; onChange: (url: string, assetId?: string) => void }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   return (
     <div className="space-y-2">
       <span className="label">{label}</span>
-      <div className="flex min-h-[96px] items-center justify-center rounded-xl bg-tm-blue p-3">
-        {url ? <img src={url} alt={label} className="max-h-20 w-auto object-contain" /> : <span className="text-sm text-white/70">No logo yet</span>}
+      <div className="flex min-h-[96px] items-center justify-center rounded-xl border border-tm-line bg-white p-3">
+        <img src={url || fallback} alt={label} className="max-h-20 w-auto object-contain" />
       </div>
+      <p className="text-xs text-tm-muted">{url ? 'Using your uploaded logo.' : 'Using the built-in logo.'}</p>
       <div className="flex flex-wrap gap-2">
         <label className={`btn-ghost btn-sm cursor-pointer ${busy ? 'pointer-events-none opacity-60' : ''}`}>
-          <Icon name="image" size={16} /> {busy ? 'Uploading…' : url ? 'Replace' : 'Upload'}
+          <Icon name="image" size={16} /> {busy ? 'Uploading…' : 'Upload a different logo'}
           <input
             type="file"
             accept="image/*"
@@ -75,8 +77,8 @@ function LogoField({ label, url, onChange }: { label: string; url: string; onCha
           />
         </label>
         {url && (
-          <button type="button" className="btn-danger btn-sm" onClick={() => onChange('', undefined)}>
-            Remove
+          <button type="button" className="btn-ghost btn-sm" onClick={() => onChange('', undefined)}>
+            Use built-in logo
           </button>
         )}
       </div>
@@ -99,10 +101,10 @@ export default function SettingsAdmin() {
       </div>
       <section className="card space-y-3 p-5">
         <h2 className="text-lg font-bold">Logos</h2>
-        <p className="text-sm text-tm-muted">Shown in the header of every page. A PNG with a transparent background looks best on the blue header. Click Save settings after uploading.</p>
+        <p className="text-sm text-tm-muted">Shown in the header of every page. The site ships with both logos built in; upload a file only to change one. A PNG with a transparent background works best. Click Save settings after uploading.</p>
         <div className="grid gap-4 sm:grid-cols-2">
-          <LogoField label="LifeSMART logo" url={s.logoUrl} onChange={(logoUrl, logoAssetId) => up({ logoUrl, logoAssetId })} />
-          <LogoField label="Toastmasters International logo" url={s.tmiLogoUrl} onChange={(tmiLogoUrl, tmiLogoAssetId) => up({ tmiLogoUrl, tmiLogoAssetId })} />
+          <LogoField label="LifeSMART logo" url={s.logoUrl} fallback={DEFAULT_LOGO} onChange={(logoUrl, logoAssetId) => up({ logoUrl, logoAssetId })} />
+          <LogoField label="Toastmasters International logo" url={s.tmiLogoUrl} fallback={DEFAULT_TMI_LOGO} onChange={(tmiLogoUrl, tmiLogoAssetId) => up({ tmiLogoUrl, tmiLogoAssetId })} />
         </div>
       </section>
       <section className="card grid gap-4 p-5 sm:grid-cols-2">
