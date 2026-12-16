@@ -1,7 +1,7 @@
 import type { Meeting, Member, Settings } from '../types';
 
 export interface Backend {
-  mode: 'supabase' | 'claude';
+  mode: 'supabase';
   /** Resolves once the backend can be used; rejects with a readable message if it can't. */
   init(): Promise<void>;
   isAdmin(): boolean;
