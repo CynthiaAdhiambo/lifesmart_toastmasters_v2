@@ -33,7 +33,9 @@ function Login() {
     <div className="flex min-h-screen items-center justify-center bg-tm-blue p-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-6 shadow-xl">
         <div>
-          {settings.logoUrl && <div className="mb-3 w-fit rounded-xl bg-tm-blue p-2"><ClubLogo settings={settings} className="h-12" /></div>}
+          <div className="mb-3">
+            <ClubLogo settings={settings} className="h-12" />
+          </div>
           <div className="eyebrow text-tm-maroon">{settings.clubName}</div>
           <h1 className="text-2xl font-extrabold text-tm-blue">Admin sign in</h1>
         </div>

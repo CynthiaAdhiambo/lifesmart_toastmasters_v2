@@ -174,6 +174,12 @@ export default function PublicMeeting({ meetingId }: { meetingId: string | null 
 
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0 space-y-8">
+            {/* Phones and tablets: posters come first, above the agenda */}
+            {posters.length > 0 && (
+              <div className="mx-auto w-full max-w-md lg:hidden">
+                <PosterGallery posters={posters} labelFor={posterLabel} />
+              </div>
+            )}
             {visible.map((s) => {
               const sp = sessionSpan(s);
               return (
@@ -200,7 +206,9 @@ export default function PublicMeeting({ meetingId }: { meetingId: string | null 
           </div>
 
           <aside className="space-y-4">
-            <PosterGallery posters={posters} labelFor={posterLabel} />
+            <div className="hidden lg:block">
+              <PosterGallery posters={posters} labelFor={posterLabel} />
+            </div>
             <section className="card space-y-4 p-5">
               <h2 className="text-[17px] font-extrabold text-tm-blue">Meeting information</h2>
               <Info label="Meeting time" value={spans.length ? `${fmt12(dayStart)} – ${fmt12(dayEnd)}` : '—'} />
@@ -257,13 +265,13 @@ function TopBar({ settings }: { settings: Settings }) {
     <div className="border-b border-white/10 bg-tm-blue text-white">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a href="#" className="flex min-w-0 items-center gap-3">
-          <ClubLogo settings={settings} className="h-10 sm:h-12" />
+          <ClubLogo settings={settings} className="h-8 sm:h-11" />
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate font-display text-lg font-extrabold">{settings.clubName}</span>
+            <span className="hidden truncate font-display text-lg font-extrabold sm:block">{settings.clubName}</span>
             {settings.clubNumber && <span className="text-sm text-[#B9D3E6]">Club #{settings.clubNumber}</span>}
           </span>
         </a>
-        <TmiLogo settings={settings} className="h-11 flex-none sm:h-14" />
+        <TmiLogo settings={settings} className="h-11 sm:h-14" />
       </div>
     </div>
   );
